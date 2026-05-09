@@ -1,0 +1,1 @@
+export { connectDatabase as connectDB } from "../src/shared/lib/database";
