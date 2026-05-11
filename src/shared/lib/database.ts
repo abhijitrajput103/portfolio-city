@@ -10,6 +10,13 @@ type ConnectionObject = {
   isConnected?: number;
 };
 
+export class DatabaseConnectionError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "DatabaseConnectionError";
+  }
+}
+
 const connection: ConnectionObject = {};
 
 export const connectDatabase = async (): Promise<void> => {
@@ -28,6 +35,6 @@ export const connectDatabase = async (): Promise<void> => {
   } catch (error) {
     console.error("Database connection failed:", error);
 
-    process.exit(1);
+    throw new DatabaseConnectionError("Unable to connect to the database");
   }
 };

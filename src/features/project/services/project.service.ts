@@ -1,21 +1,15 @@
-import { PROJECTS } from "../constants/project.constants";
-import ProjectModel from "../models/project.model";
-import type { Project } from "../types/project.types";
+import Project from "../models/project.model";
 
-export async function getProjects(): Promise<Project[]> {
-  return PROJECTS;
-}
+import { IProject } from "../types/project.types";
 
-export async function getFeaturedProjects(): Promise<Project[]> {
-  return PROJECTS.filter((project) => project.featured);
-}
-
-export async function getProjectBySlug(slug: string): Promise<Project | undefined> {
-  return PROJECTS.find((project) => project.slug === slug);
-}
-
-export async function getAllProjects() {
-  return await ProjectModel.find().sort({
+export const getAllProjects = async () => {
+  return await Project.find().sort({
     createdAt: -1,
   });
-}
+};
+
+export const createProject = async (
+  projectData: IProject
+) => {
+  return await Project.create(projectData);
+};

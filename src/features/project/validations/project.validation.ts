@@ -1,16 +1,29 @@
-import { PROJECTS } from "../constants/project.constants";
-import type { Project } from "../types/project.types";
+import { z } from "zod";
 
-export function isProject(value: unknown): value is Project {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    "slug" in value &&
-    "title" in value &&
-    "summary" in value
-  );
-}
+export const createProjectSchema = z.object({
+  title: z
+    .string()
+    .min(3, "Title must be at least 3 characters"),
 
-export function isProjectSlug(slug: string): boolean {
-  return PROJECTS.some((project) => project.slug === slug);
-}
+  slug: z
+    .string()
+    .min(3, "Slug must be at least 3 characters"),
+
+  description: z
+    .string()
+    .min(10, "Description must be at least 10 characters"),
+
+  techStack: z.array(z.string()).optional(),
+
+  githubUrl: z.string().url().optional(),
+
+  liveUrl: z.string().url().optional(),
+
+  position: z.object({
+    x: z.number(),
+    y: z.number(),
+    z: z.number(),
+  }),
+
+  featured: z.boolean().optional(),
+});
