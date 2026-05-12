@@ -1,11 +1,8 @@
 import { AppShell } from "../../shared/components/layout/AppShell";
-import { getProjects } from "../../features/project/services/project.service";
-import { ProjectGrid } from "../../features/project/components/ProjectGrid";
+import ProjectGrid from "../../features/project/components/ProjectGrid";
 import { ProjectHero } from "../../features/project/components/ProjectHero";
 
 export default async function ProjectPage() {
-  const projects = await getProjects();
-
   return (
     <AppShell>
       <div className="space-y-10">
@@ -15,7 +12,7 @@ export default async function ProjectPage() {
           description="This page renders the project collection from the same service used by the API route and the detail pages."
         />
 
-        <ProjectGrid projects={projects} />
+        <ProjectGrid />
       </div>
     </AppShell>
   );

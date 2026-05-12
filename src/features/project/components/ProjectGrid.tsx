@@ -1,24 +1,50 @@
-import type { Project } from "../types/project.types";
-import { ProjectCard } from "./ProjectCard";
+"use client";
 
-type ProjectGridProps = {
-  projects: Project[];
-};
+import ProjectCard from "./ProjectCard";
 
-export function ProjectGrid({ projects }: ProjectGridProps) {
-  if (projects.length === 0) {
+import { useProjects } from "../hooks/useProjects";
+
+const ProjectGrid = () => {
+  const {
+    projects,
+    loading,
+    error,
+  } = useProjects();
+
+  if (loading) {
     return (
-      <div className="rounded-3xl border border-dashed border-border bg-muted/30 p-10 text-sm text-muted-foreground">
-        No projects found yet.
+      <div className="text-zinc-400">
+        Loading projects...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="text-red-500">
+        {error}
       </div>
     );
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <div
+      className="
+      grid
+      grid-cols-1
+      md:grid-cols-2
+      xl:grid-cols-3
+      gap-6
+    "
+    >
       {projects.map((project) => (
-        <ProjectCard key={project.slug} project={project} />
+        <ProjectCard
+          key={project.slug}
+          project={project}
+        />
       ))}
     </div>
   );
-}
+};
+
+export default ProjectGrid;

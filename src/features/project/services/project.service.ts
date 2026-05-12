@@ -8,8 +8,16 @@ export const getAllProjects = async () => {
   });
 };
 
+export const getProjectBySlug = async (
+  slug: string
+) => {
+  return await Project.findOne({ slug });
+};
+
 export const createProject = async (
   projectData: IProject
 ) => {
   return await Project.create(projectData);
 };
+
+export const getProjects = getAllProjects;

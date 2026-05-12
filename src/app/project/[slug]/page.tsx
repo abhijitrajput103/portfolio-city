@@ -2,16 +2,11 @@ import { notFound } from "next/navigation";
 
 import { AppShell } from "../../../shared/components/layout/AppShell";
 import { ProjectDetails } from "../../../features/project/components/ProjectDetails";
-import { getProjectBySlug, getProjects } from "../../../features/project/services/project.service";
+import { getProjectBySlug } from "../../../features/project/services/project.service";
 
 type ProjectDetailPageProps = {
   params: Promise<{ slug: string }> | { slug: string };
 };
-
-export async function generateStaticParams() {
-  const projects = await getProjects();
-  return projects.map((project) => ({ slug: project.slug }));
-}
 
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const { slug } = await Promise.resolve(params);

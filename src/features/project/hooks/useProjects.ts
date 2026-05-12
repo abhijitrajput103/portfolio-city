@@ -2,50 +2,46 @@
 
 import { useEffect, useState } from "react";
 
-import type { Project } from "../types/project.types";
+import { fetchProjects } from "../api/projectApi";
 
-type UseProjectsResult = {
-  projects: Project[];
-  isLoading: boolean;
-  error: string | null;
-};
+import { IProject } from "../types/project.types";
 
-export function useProjects(): UseProjectsResult {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+export const useProjects = () => {
+  const [projects, setProjects] = useState<
+    IProject[]
+  >([]);
+
+  const [loading, setLoading] =
+    useState(true);
+
+  const [error, setError] = useState<
+    string | null
+  >(null);
 
   useEffect(() => {
-    let isMounted = true;
-
-    async function loadProjects() {
+    const getProjects = async () => {
       try {
-        const response = await fetch("/api/projects");
-        if (!response.ok) {
-          throw new Error(`Failed to load projects (${response.status})`);
-        }
+        setLoading(true);
 
-        const payload: { projects?: Project[] } = await response.json();
-        if (isMounted) {
-          setProjects(payload.projects ?? []);
-        }
+        const response =
+          await fetchProjects();
+
+        setProjects(response.data);
       } catch (error) {
-        if (isMounted) {
-          setError(error instanceof Error ? error.message : "Unable to load projects");
-        }
+        setError(
+          "Failed to fetch projects"
+        );
       } finally {
-        if (isMounted) {
-          setIsLoading(false);
-        }
+        setLoading(false);
       }
-    }
-
-    loadProjects();
-
-    return () => {
-      isMounted = false;
     };
+
+    getProjects();
   }, []);
 
-  return { projects, isLoading, error };
-}
+  return {
+    projects,
+    loading,
+    error,
+  };
+};

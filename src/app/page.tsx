@@ -1,26 +1,30 @@
-import Link from "next/link";
+import ProjectGrid from "@/features/project/components/ProjectGrid";
 
-import { Button } from "@/components/ui/button";
-
-import { AppShell } from "../shared/components/layout/AppShell";
-import { getFeaturedProjects } from "../features/project/services/project.service";
-import { ProjectGrid } from "../features/project/components/ProjectGrid";
-import { ProjectHero } from "../features/project/components/ProjectHero";
-
-export default async function HomePage() {
-  const featuredProjects = await getFeaturedProjects();
-
+export default function Home() {
   return (
-    <AppShell>
-      <div className="space-y-10">
-        <section className="rounded-[2rem] border border-border bg-gradient-to-br from-background via-background to-muted/50 p-8 shadow-sm sm:p-12">
-          <div className="max-w-3xl space-y-6">
-            <span className="text-xs font-medium uppercase tracking-[0.35em] text-muted-foreground">
-              Portfolio City
-            </span>
-          </div>
-        </section>
-      </div >
-    </AppShell >
+    <main
+      className="
+      min-h-screen
+      bg-black
+      text-white
+      px-6
+      py-20
+    "
+    >
+      <div className="max-w-7xl mx-auto">
+        <h1
+          className="
+          text-6xl
+          font-bold
+          mb-12
+          text-center
+        "
+        >
+          Portfolio City 🌆
+        </h1>
+
+        <ProjectGrid />
+      </div>
+    </main>
   );
 }
